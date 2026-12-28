@@ -62,10 +62,10 @@ flowchart LR
 
 1. **[Every job must prove it ran](lessons/01-every-job-must-prove-it-ran.md).** When a job is quiet, is all well or
    has it died?
-2. **The pin that fails silently.** A job can be enabled and rejected on every run.
-3. **An audit cannot grade its own homework.** Finding, proposing and approving are separate jobs.
-4. **State vs narrative.** A status line with numbers in it is stale by tomorrow.
-5. **Two AI collaborators.** Read the diff, not the description.
+2. **Switched on, but never running.** A job was rejected on every run and still showed as enabled.
+3. **The checker can't fix what it checks.** One job finds problems, another proposes fixes, and I approve them.
+4. **Status notes go stale in a day.** A number written by hand today is wrong tomorrow.
+5. **Two AIs, one human who merges.** Read the diff, not the description.
 
 ## What is not here
 
