@@ -1,11 +1,11 @@
 # Assistant showcase
 
-**An AI assistant that runs my home lab, and the rules that keep it honest.**
+**An AI assistant that helps me run my home lab, and the rules that keep it honest and transparent.**
 
-A personal AI assistant on a Raspberry Pi: an OpenClaw gateway, about 50 scheduled jobs, a few private
+A personal AI assistant on a Raspberry Pi: An OpenClaw gateway, about 50 scheduled jobs, a few private
 dashboards, and a memory made of plain files.
 It is not a demo and not a product. It handles my personal admin, and it has run for months.
-Stack: OpenClaw, Python, systemd, Markdown, Git and GitHub, plus a second AI (Claude) that works through
+Stack: OpenClaw, Python, systemd, Markdown, Git and GitHub, plus a second AI (Claude) that builds through
 pull requests.
 
 ## The weekly loop
@@ -23,7 +23,7 @@ flowchart LR
     apply --> jobs
 ```
 
-Example: one early audit finding was a bug in the audit itself. It read a monthly job as a daily one and
+Example: One early audit finding was a bug in the audit itself. It read a monthly job as a daily one and
 called it overdue. A false alarm like that is how a real one gets ignored later.
 
 ## The system
@@ -56,7 +56,7 @@ flowchart LR
 - **Private dashboards.** Small Python pages, reachable only over a private network. If a source cannot be
   read, the page says so instead of looking fine.
 - **Two AIs, written limits.** One runs the live system. The other proposes changes on branches and cannot
-  restart anything. I merge.
+  restart anything. I review and merge.
 
 ## Five things it taught me
 
