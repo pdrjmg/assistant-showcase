@@ -12,8 +12,8 @@ pull requests.
 
 ```mermaid
 flowchart LR
-    jobs["About 50<br/>scheduled jobs"] --> beats["Watcher beats<br/>'I ran and I measured'"]
-    beats --> health["Daily health report<br/>failed or silent jobs"]
+    jobs["About 50<br/>scheduled jobs"] --> notes["Each quiet job<br/>leaves a note:<br/>'I ran and I checked'"]
+    notes --> health["Daily health report<br/>failed or silent jobs"]
     jobs --> audit["Weekly audit<br/>finds, never fixes"]
     audit --> queue["Fix queue<br/>proposes"]
     queue --> pr["Pull request"]
@@ -37,7 +37,7 @@ flowchart LR
         agent <--> memory["File memory<br/>daily notes in,<br/>directives out"]
         jobs --> dash["Private<br/>dashboards"]
         jobs --> checks["Health check<br/>and audit"]
-        watch["Gateway watcher<br/>(runs outside it)"] -.-> agent
+        watch["Hourly check that<br/>the gateway is up<br/>(runs outside it)"] -.-> agent
     end
     checks -->|reports| me(["Me"])
     dash -->|private network| me
@@ -47,8 +47,9 @@ flowchart LR
 
 ## What I designed
 
-- **Job health check.** Jobs that stay quiet when all is well must leave a timestamped beat. If
-  the hourly gateway watcher's beat is more than two and a half hours old, the check reports it.
+- **Job health check.** Jobs that stay quiet when all is well must leave a note saying when
+  they last ran. If the hourly gateway check has left no note for two and a half hours, the
+  daily health report says so.
 - **Audit, fix queue, pull request.** Three separate steps, so nothing approves its own work. A finding
   with no test attached cannot enter the queue.
 - **Memory in layers.** Daily notes are raw. Only what lasts becomes a directive the agent must follow.
@@ -59,11 +60,12 @@ flowchart LR
 
 ## Five things it taught me
 
-1. **Watchers must beat.** A healthy silent job and a dead one look the same.
-2. **The pin that fails silently.** A job can be enabled and rejected on every run.
-3. **An audit cannot grade its own homework.** Finding, proposing and approving are separate jobs.
-4. **State vs narrative.** A status line with numbers in it is stale by tomorrow.
-5. **Two AI collaborators.** Read the diff, not the description.
+1. **[Every job must prove it ran](lessons/01-every-job-must-prove-it-ran.md).** When a job is quiet, is all well or
+   has it died?
+2. **Switched on, but never running.** A job was rejected on every run and still showed as enabled.
+3. **The checker can't fix what it checks.** One job finds problems, another proposes fixes, and I approve them.
+4. **Status notes go stale in a day.** A number written by hand today is wrong tomorrow.
+5. **Two AIs, one human who merges.** Read the diff, not the description.
 
 ## What is not here
 

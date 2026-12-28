@@ -7,12 +7,12 @@ when something changes, so most runs say nothing.
 
 1. **The gateway starts it.** OpenClaw holds the schedule and records how each run ended.
 2. **The job measures.** It reads the page and compares it with what it saw last time.
-3. **It leaves a beat.** A small file says when it ran and what it measured, even when there is no news.
-4. **A dashboard shows the beat.** A missing or old one turns red.
-5. **The daily health check reads the beat.** This job may be silent for eight hours, because it does not
+3. **It leaves a note.** A small file says when it ran and what it measured, even when there is no news.
+4. **A dashboard shows the note.** A missing or old one turns red.
+5. **The daily health check reads the note.** This job may be silent for eight hours, because it does not
    run at night. After that, the check reports it.
 
-The beat matters because the scheduler cannot tell "checked and found nothing" from "crashed before
+The note matters because the scheduler cannot tell "checked and found nothing" from "crashed before
 checking". Both can look like a successful run with no output.
 
 Once a week an audit takes a few projects and looks for bugs and for notes that no longer match reality. It
@@ -29,7 +29,7 @@ only reports. Fixes go through a queue that I approve.
 The second AI cannot see the Pi. Each of its pull requests therefore ends with the steps someone has to do
 there after the merge. A script that is merged but never scheduled does nothing.
 
-One watcher runs outside the gateway and asks it every hour whether it is answering. If it ran inside, it
+One small script runs outside the gateway and asks it every hour whether it is answering. If it ran inside, it
 would stop together with the thing it watches.
 
 ## Why files as memory

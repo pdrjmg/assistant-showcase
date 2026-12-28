@@ -24,11 +24,11 @@ merge. It has run for months; the lessons below are real failures and the rules 
 |---|---|
 | `README.md` | 3 lines what it is, 1 diagram, what I designed, the 5 lesson links |
 | `how-it-works.md` | the loop: gateway → jobs → dashboards → memory → health/audit; what runs where; why a Pi; why files as memory |
-| `lessons/01-watchers-must-beat.md` | lesson 01 |
-| `lessons/02-the-pin-that-fails-silently.md` | lesson 02 |
-| `lessons/03-an-audit-cannot-grade-its-own-homework.md` | lesson 03 |
-| `lessons/04-state-vs-narrative.md` | lesson 04 |
-| `lessons/05-two-ai-collaborators.md` | lesson 05 |
+| `lessons/01-every-job-must-prove-it-ran.md` | lesson 01 |
+| `lessons/02-switched-on-but-never-running.md` | lesson 02 |
+| `lessons/03-the-checker-cannot-fix-what-it-checks.md` | lesson 03 |
+| `lessons/04-status-notes-go-stale-in-a-day.md` | lesson 04 |
+| `lessons/05-two-ais-one-human-who-merges.md` | lesson 05 |
 | `operating-rules.md` | a redacted excerpt of the agent's operating manual: 10–15 rules, personal nouns removed ("a messaging channel" instead of a name) |
 | `CLAUDE.md` | how Claude works in this repo: I own it, you open PRs, one change per PR |
 
@@ -40,19 +40,19 @@ is worth it and cannot be restored.
 Symptom what the report said → what we assumed → what it actually was → the rule that changed (and
 where it now lives).
 
-- **01 Watchers must beat:** a healthy job and a dead job looked the same until a beat file named each
-  expected watcher with a timestamp; "no beat ever" means never scheduled or dying before it
-  measures. And: verify the thing you changed, not the thing you know.
-- **02 The pin that fails silently:** a job pinned to a model missing from the allow-list did not fall
+- **01 Every job must prove it ran:** a healthy job and a dead job looked the same until each quiet job
+  left a note with a timestamp; "no note ever" means never scheduled or dying before it measures.
+  And: verify the thing you changed, not the thing you know.
+- **02 Switched on, but never running:** a job pinned to a model missing from the allow-list did not fall
   back or degrade — it was rejected on every run while the job still showed as enabled.
   Field-identical jobs succeeding elsewhere was the clue that the model string was the variable.
-- **03 An audit cannot grade its own homework:** the weekly audit finds, a fix queue proposes, a PR is
+- **03 The checker can't fix what it checks:** the weekly audit finds, a fix queue proposes, a PR is
   reviewed, the human merges. An audit that edits what it audits is grading its own homework. A
   drift detector flagged its own author's page the same day.
-- **04 State vs narrative:** a status file carrying volatile numbers goes stale in a day; a date the
+- **04 Status notes go stale in a day:** a status file carrying volatile numbers goes stale in a day; a date the
   script keeps true is worse than a stale date. Cut the state line to identity and mode; move the
   story to a "Now" section.
-- **05 Two AI collaborators:** one AI owns the live system and main; the second works on branches and
+- **05 Two AIs, one human who merges:** one AI owns the live system and main; the second works on branches and
   proposes PRs; the human merges. Read the diff, not the description; a secret merged is in history
   forever. The limits are real (the second AI cannot restart services).
 
@@ -62,7 +62,7 @@ Sixth candidate if you need one: "don't rebuild a job to dodge an error you have
 
 - Title + one line: "An AI assistant that runs my home lab — and the rules that keep it honest."
 - Three lines: what it is; what it is not (not a demo, not a product, nobody else's data).
-- Diagram 1 (mermaid): the weekly loop — jobs → watcher beats → health report → weekly audit →
+- Diagram 1 (mermaid): the weekly loop — jobs → notes that prove they ran → health report → weekly audit →
   fix-queue proposal → PR → review → merge.
 - "What I designed": the job health check; the audit/fix-queue/PR pipeline; memory layering; the
   private-network dashboards; the two-AI protocol with written limits.
