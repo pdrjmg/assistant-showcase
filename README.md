@@ -1,0 +1,69 @@
+# Assistant showcase
+
+**An AI assistant that runs my home lab, and the rules that keep it honest.**
+
+A personal AI assistant on a Raspberry Pi: an OpenClaw gateway, about 50 scheduled jobs, a few private
+dashboards, and a memory made of plain files.
+It is not a demo and not a product. It handles my personal admin, and it has run for months.
+Stack: OpenClaw, Python, systemd, Markdown, Git and GitHub, plus a second AI (Claude) that works through
+pull requests.
+
+## The weekly loop
+
+```mermaid
+flowchart LR
+    jobs["About 50<br/>scheduled jobs"] --> beats["Watcher beats<br/>'I ran and I measured'"]
+    beats --> health["Daily health report<br/>failed or silent jobs"]
+    jobs --> audit["Weekly audit<br/>finds, never fixes"]
+    audit --> queue["Fix queue<br/>proposes"]
+    queue --> pr["Pull request"]
+    pr --> review{"I review"}
+    review -->|merge = approval| apply["Live agent applies<br/>the fix and tests it"]
+    review -->|no| closed["Rejected,<br/>with a reason"]
+    apply --> jobs
+```
+
+Example: one early audit finding was a bug in the audit itself. It read a monthly job as a daily one and
+called it overdue. A false alarm like that is how a real one gets ignored later.
+
+## The system
+
+```mermaid
+flowchart LR
+    claude["Second AI<br/>(Claude)"] -->|pull requests| merge{"I review<br/>and merge"}
+    merge --> agent
+    subgraph pi["Raspberry Pi"]
+        agent["OpenClaw gateway<br/>and live agent"] --> jobs["Scheduled<br/>jobs"]
+        agent <--> memory["File memory<br/>daily notes in,<br/>directives out"]
+        jobs --> dash["Private<br/>dashboards"]
+        jobs --> checks["Health check<br/>and audit"]
+        watch["Gateway watcher<br/>(runs outside it)"] -.-> agent
+    end
+    checks -->|reports| me(["Me"])
+    dash -->|private network| me
+```
+
+## What I designed
+
+- **Job health check.** Jobs that stay quiet when all is well must leave a timestamped beat. If
+  the hourly gateway watcher's beat is more than two and a half hours old, the check reports it.
+- **Audit, fix queue, pull request.** Three separate steps, so nothing approves its own work. A finding
+  with no test attached cannot enter the queue.
+- **Memory in layers.** Daily notes are raw. Only what lasts becomes a directive the agent must follow.
+- **Private dashboards.** Small Python pages, reachable only over a private network. If a source cannot be
+  read, the page says so instead of looking fine.
+- **Two AIs, written limits.** One runs the live system. The other proposes changes on branches and cannot
+  restart anything. I merge.
+
+## Five things it taught me
+
+1. **Watchers must beat.** A healthy silent job and a dead one look the same.
+2. **The pin that fails silently.** A job can be enabled and rejected on every run.
+3. **An audit cannot grade its own homework.** Finding, proposing and approving are separate jobs.
+4. **State vs narrative.** A status line with numbers in it is stale by tomorrow.
+5. **Two AI collaborators.** Read the diff, not the description.
+
+## What is not here
+
+The private data stays private. This repo carries the method and the rules: no source code, no real
+values, no screenshots of the dashboards.
