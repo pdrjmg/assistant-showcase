@@ -2,44 +2,46 @@
 
 ## Symptom
 
-One of my scheduled jobs is a watcher. Once a day it fetches a number, compares it with a limit and sends a
-message only if the limit is crossed. One day the live agent reported that this watcher had been blind for
-four days. Every run had ended without an error and without any output, and a manual test had failed.
+On 18 November my agent told me that one of my daily watchers had been blind for four days. The evidence
+looked solid: four runs with exit code 0 and no output, and a manual run that ended in "could not fetch".
 
 ## What we assumed
 
-The story made sense. The manual test failed because a Python library was missing. The runs were silent. So
-the watcher must have been failing quietly, and nobody had noticed.
+The Python library the script fetches its data with was missing. So the script had been failing every
+morning and nobody had noticed.
 
 ## What it actually was
 
-The watcher was healthy. The number was below the limit, so silence was the correct result.
+Nothing was broken. The agent had started the script with the system `python3`, which does not have that
+library. The scheduled job uses a virtual environment that does. An earlier check was no better: it used a
+`--calibrate` flag that returns before the fetch, so the one step that could fail never ran.
 
-The tests were wrong, twice. The first used a shortcut mode that stops before the fetch, so it never touched
-the one step most likely to fail. The second ran the script with the system Python. The scheduled job uses
-its own environment, where the library is installed. We had tested a setup that never runs.
-
-The worrying part was that nothing on disk could prove the report wrong. The scheduler recorded a success
-with no output, and it would record the same if the script had died quietly before measuring. A healthy
-watcher and a dead one looked identical.
+The four silent runs were correct. The value was under its limit and the script only speaks above it. But
+if it had crashed quietly, the scheduler could have shown me the same four lines.
 
 ## The rule that changed
 
-**A watcher that stays silent when all is well must leave a beat.** On every run, after it has measured
-something, it writes a small file with the time and the value. The daily health check has a list of the
-watchers it expects and how long each may stay silent:
+Each silent watcher now writes a small JSON file after it has measured something (made-up values):
 
-| Beat | Alert | Meaning |
-|---|---|---|
-| fresh | none | it checked, and there is nothing to report |
-| old | none | the watcher is dead, so raise the alarm |
-| never | none | it was never scheduled, or it dies before it measures |
+```json
+{"watcher": "example", "iso": "2026-11-18T08:00:04", "measured": 12}
+```
 
-The list matters as much as the file. Without it, a watcher that never started would simply be missing, and
-nobody would ask.
+A daily check compares the age of each file with a limit per watcher. If a file is too old, or was never
+written, I get a message. To test a job we now use `run_as_scheduled.py`, which takes the real command from
+the scheduler instead of trusting anyone's memory of it.
 
-**Verify the thing you changed, not the thing you know.** A small tool now reads the real command from the
-scheduler and runs exactly that. A test that skips the fetch does not count as a test.
+## Then it failed anyway
 
-Both rules are in the agent's operating manual. The first is also in code: the health check raises the
-alarm, so nobody has to remember to look.
+On 6 December a corrupt database kept the gateway down from 03:20 to 09:27. One watcher ran every 30
+minutes and missed about eleven checks. When the gateway came back, the scheduler ran it once to catch up.
+That run wrote a fresh beat, so by the daily check at 10:30 the gap was invisible.
+
+There were two mistakes to fix. The limit for that watcher was 36 hours, as if it ran once a day. We cut it
+to 45 minutes. And a beat only proves the last run, so we made the watcher read its previous beat before
+replacing it, and say so if it had not looked for over an hour.
+
+I have since retired that watcher, but the gateway got its own the same day. It runs hourly from a systemd
+timer, because anything the gateway schedules goes down with it.
+
+The rule is in the agent's manual under "Silent watchers must beat". The limits are in the health check.
