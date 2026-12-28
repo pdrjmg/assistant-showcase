@@ -68,6 +68,8 @@ flowchart LR
 4. **[Status notes go stale in a day](lessons/04-status-notes-go-stale-in-a-day.md).** A number written by hand today is wrong tomorrow.
 5. **[Two AIs, one human who merges](lessons/05-two-ais-one-human-who-merges.md).** Read the diff, not the description.
 
+The [operating rules](operating-rules.md) are the short version: 14 rules the agents follow, and why each one exists.
+
 ## What is not here
 
 The private data stays private. This repo carries the method and the rules: no source code, no real
