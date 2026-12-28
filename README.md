@@ -65,8 +65,8 @@ flowchart LR
 2. **[Switched on, but never running](lessons/02-switched-on-but-never-running.md).** A job was rejected on every run and still showed as enabled.
 3. **[The checker can't fix what it checks](lessons/03-the-checker-cannot-fix-what-it-checks.md).** One job finds
    problems, another proposes fixes, and I approve them.
-4. **Status notes go stale in a day.** A number written by hand today is wrong tomorrow.
-5. **Two AIs, one human who merges.** Read the diff, not the description.
+4. **[Status notes go stale in a day](lessons/04-status-notes-go-stale-in-a-day.md).** A number written by hand today is wrong tomorrow.
+5. **[Two AIs, one human who merges](lessons/05-two-ais-one-human-who-merges.md).** Read the diff, not the description.
 
 ## What is not here
 
