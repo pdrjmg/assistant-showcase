@@ -62,7 +62,7 @@ flowchart LR
 
 1. **[Every job must prove it ran](lessons/01-every-job-must-prove-it-ran.md).** When a job is quiet, is all well or
    has it died?
-2. **Switched on, but never running.** A job was rejected on every run and still showed as enabled.
+2. **[Switched on, but never running](lessons/02-switched-on-but-never-running.md).** A job was rejected on every run and still showed as enabled.
 3. **The checker can't fix what it checks.** One job finds problems, another proposes fixes, and I approve them.
 4. **Status notes go stale in a day.** A number written by hand today is wrong tomorrow.
 5. **Two AIs, one human who merges.** Read the diff, not the description.
