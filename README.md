@@ -43,6 +43,8 @@ flowchart LR
     dash -->|private network| me
 ```
 
+[How it works](how-it-works.md) follows one job through the system and says what runs where.
+
 ## What I designed
 
 - **Job health check.** Jobs that stay quiet when all is well must leave a timestamped beat. If
