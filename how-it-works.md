@@ -1,19 +1,30 @@
 # How it works
 
-## One job, start to finish
+## One real job, start to finish
 
-One scheduled job checks a public web page every half hour during the day. It sends a message only
-when something changes, so most runs say nothing.
+Here is one of my real jobs, to show how the parts work together. I wanted to know how fast the places in
+some popular courses are taken, to decide whether an alert would be worth building. So a job counts the
+free places on a public booking page every half hour, from early morning until late evening.
 
-1. **The gateway starts it.** OpenClaw holds the schedule and records how each run ended.
-2. **The job measures.** It reads the page and compares it with what it saw last time.
-3. **It leaves a note.** A small file says when it ran and what it measured, even when there is no news.
-4. **A dashboard shows the note.** A missing or old one turns red.
-5. **The daily health check reads the note.** This job may be silent for eight hours, because it does not
-   run at night. After that, the check reports it.
+This is what happens each time:
 
-The note matters because the scheduler cannot tell "checked and found nothing" from "crashed before
-checking". Both can look like a successful run with no output.
+1. **The gateway starts the script.** The gateway is the OpenClaw program that is always running on the Pi.
+   It knows the timetable.
+2. **The script reads the page,** saves the number of free places and compares it with half an hour ago.
+3. **It leaves a note** in a small file: I ran at this time, and I could read the page. If it could not, the
+   note says that instead.
+4. **It stays quiet.** I do not want over 30 messages a day. I get one summary at 20:00, and an earlier message
+   only if the website blocks the script.
+
+But what if the script dies? Then it is quiet too. That is why the note exists, and two things look at it:
+
+- **A dashboard** warns me when the note is missing, too old or says that the run failed.
+- **A daily health check** messages me if the note is more than eight hours old. The job does not run at
+  night, so a shorter limit would raise a false alarm every morning.
+
+[Every job must prove it ran](lessons/01-every-job-must-prove-it-ran.md) tells how I learned that.
+
+## The weekly audit
 
 Once a week an audit takes a few projects and looks for bugs and for notes that no longer match reality. It
 only reports. Fixes go through a queue that I approve.
