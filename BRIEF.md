@@ -24,7 +24,7 @@ merge. It has run for months; the lessons below are real failures and the rules 
 |---|---|
 | `README.md` | 3 lines what it is, 1 diagram, what I designed, the 5 lesson links |
 | `how-it-works.md` | the loop: gateway → jobs → dashboards → memory → health/audit; what runs where; why a Pi; why files as memory |
-| `lessons/01-watchers-must-beat.md` | lesson 01 |
+| `lessons/01-every-job-must-prove-it-ran.md` | lesson 01 |
 | `lessons/02-the-pin-that-fails-silently.md` | lesson 02 |
 | `lessons/03-an-audit-cannot-grade-its-own-homework.md` | lesson 03 |
 | `lessons/04-state-vs-narrative.md` | lesson 04 |
@@ -40,9 +40,9 @@ is worth it and cannot be restored.
 Symptom what the report said → what we assumed → what it actually was → the rule that changed (and
 where it now lives).
 
-- **01 Watchers must beat:** a healthy job and a dead job looked the same until a beat file named each
-  expected watcher with a timestamp; "no beat ever" means never scheduled or dying before it
-  measures. And: verify the thing you changed, not the thing you know.
+- **01 Every job must prove it ran:** a healthy job and a dead job looked the same until each quiet job
+  left a note with a timestamp; "no note ever" means never scheduled or dying before it measures.
+  And: verify the thing you changed, not the thing you know.
 - **02 The pin that fails silently:** a job pinned to a model missing from the allow-list did not fall
   back or degrade — it was rejected on every run while the job still showed as enabled.
   Field-identical jobs succeeding elsewhere was the clue that the model string was the variable.
@@ -62,7 +62,7 @@ Sixth candidate if you need one: "don't rebuild a job to dodge an error you have
 
 - Title + one line: "An AI assistant that runs my home lab — and the rules that keep it honest."
 - Three lines: what it is; what it is not (not a demo, not a product, nobody else's data).
-- Diagram 1 (mermaid): the weekly loop — jobs → watcher beats → health report → weekly audit →
+- Diagram 1 (mermaid): the weekly loop — jobs → notes that prove they ran → health report → weekly audit →
   fix-queue proposal → PR → review → merge.
 - "What I designed": the job health check; the audit/fix-queue/PR pipeline; memory layering; the
   private-network dashboards; the two-AI protocol with written limits.
