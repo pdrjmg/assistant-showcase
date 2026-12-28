@@ -59,7 +59,7 @@ flowchart LR
 
 ## Five things it taught me
 
-1. **Watchers must beat.** A healthy silent job and a dead one look the same.
+1. **[Watchers must beat](lessons/01-watchers-must-beat.md).** A healthy silent job and a dead one look the same.
 2. **The pin that fails silently.** A job can be enabled and rejected on every run.
 3. **An audit cannot grade its own homework.** Finding, proposing and approving are separate jobs.
 4. **State vs narrative.** A status line with numbers in it is stale by tomorrow.
