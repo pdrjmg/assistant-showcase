@@ -16,10 +16,10 @@ pull requests.
 
 ```mermaid
 flowchart LR
-    jobs["More than 50<br/>small jobs run my<br/>everyday admin"] --> notes["The quiet ones<br/>leave a note:<br/>'I ran, I checked'"]
+    jobs["More than 50<br/>small jobs for<br/>everyday admin"] --> notes["The quiet ones<br/>leave a note:<br/>'I ran, I checked'"]
     notes --> health["Every day I hear<br/>if one failed<br/>or went silent"]
-    jobs --> audit["Monday: one job<br/>looks for things<br/>that are wrong"]
-    audit --> queue["Tuesday: a second<br/>job suggests how<br/>to fix them"]
+    jobs --> audit["On Monday<br/>one job looks<br/>for problems"]
+    audit --> queue["On Tuesday<br/>another one<br/>suggests fixes"]
     queue --> review{"I say<br/>yes or no"}
     review -->|yes| apply["My assistant<br/>fixes it<br/>and tests it"]
     review -->|no| closed["We leave it and<br/>write down why"]
