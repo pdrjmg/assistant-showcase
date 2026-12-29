@@ -12,7 +12,7 @@ pull requests.
 
 ```mermaid
 flowchart LR
-    jobs["About 50<br/>scheduled jobs"] --> notes["Each quiet job<br/>leaves a note:<br/>'I ran and I checked'"]
+    jobs["More than 50<br/>scheduled jobs"] --> notes["Each quiet job<br/>leaves a note:<br/>'I ran and I checked'"]
     notes --> health["Daily health report<br/>failed or silent jobs"]
     jobs --> audit["Weekly audit<br/>finds, never fixes"]
     audit --> queue["Fix queue<br/>proposes"]
