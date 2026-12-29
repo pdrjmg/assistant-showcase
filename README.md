@@ -16,13 +16,13 @@ pull requests.
 
 ```mermaid
 flowchart LR
-    jobs["More than 50<br/>small jobs for<br/>everyday admin"] --> notes["The quiet ones<br/>leave a note:<br/>'I ran, I checked'"]
-    notes --> health["Every day I hear<br/>if one failed<br/>or went silent"]
-    jobs --> audit["On Monday<br/>one job looks<br/>for problems"]
-    audit --> queue["On Tuesday<br/>another one<br/>suggests fixes"]
+    jobs["More than 50<br/>scheduled jobs"] --> notes["Each quiet job<br/>leaves a note:<br/>'I ran and I checked'"]
+    notes --> health["Daily health report<br/>failed or silent jobs"]
+    jobs --> audit["Weekly audit<br/>finds, never fixes"]
+    audit --> queue["Fix queue<br/>proposes"]
     queue --> review{"I say<br/>yes or no"}
-    review -->|yes| apply["My assistant<br/>fixes it<br/>and tests it"]
-    review -->|no| closed["We leave it and<br/>write down why"]
+    review -->|yes| apply["Live agent applies<br/>the fix and tests it"]
+    review -->|no| closed["Rejected,<br/>with a reason"]
     apply --> jobs
 ```
 
@@ -33,14 +33,17 @@ called it overdue. A false alarm like that is how a real one gets ignored later.
 
 ```mermaid
 flowchart LR
-    claude["Claude<br/>writes new code"] -->|asks first| me(["Me"])
-    me <-->|we chat| agent
-    subgraph pi["My old Raspberry Pi"]
-        agent["My assistant<br/>(OpenClaw)"] --> jobs["Small jobs<br/>like watching<br/>my library books"]
-        agent <--> memory["Its notebook:<br/>what happened,<br/>what to keep"]
-        jobs --> dash["Private pages<br/>where I see how<br/>things are going"]
-        watch["Once an hour:<br/>'still there?'"] -.-> agent
+    claude["Second AI<br/>(Claude)"] -->|pull requests| merge{"I review<br/>and merge"}
+    merge --> agent
+    subgraph pi["Raspberry Pi"]
+        agent["OpenClaw gateway<br/>and live agent"] --> jobs["Scheduled<br/>jobs"]
+        agent <--> memory["File memory<br/>daily notes in,<br/>directives out"]
+        jobs --> dash["Private<br/>dashboards"]
+        jobs --> checks["Health check<br/>and audit"]
+        watch["Hourly check that<br/>the gateway is up<br/>(runs outside it)"] -.-> agent
     end
+    checks -->|reports| me(["Me"])
+    dash -->|private network| me
 ```
 
 [How it works](how-it-works.md) follows one job through the system and says what runs where.
