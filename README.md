@@ -2,6 +2,10 @@
 
 **The purpose of this small repo is to showcase the way my AI assistant helps me run my home lab, and the rules that keep it honest and transparent.**
 
+Why?
+I have always been a technology enthusiast. I started playing around with OpenClaw using an old Raspberry Pi I had at home, and then this happened. 
+
+What?
 A personal AI assistant on a Raspberry Pi: An OpenClaw gateway, more than 50 scheduled jobs, a few private
 dashboards, and a memory made of plain files.
 It is not a demo and not a product. It handles my personal admin, and it has run for months.
