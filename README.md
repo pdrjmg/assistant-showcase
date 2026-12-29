@@ -16,15 +16,21 @@ pull requests.
 
 ```mermaid
 flowchart LR
-    jobs["More than 50<br/>scheduled jobs"] --> notes["Each quiet job<br/>leaves a note:<br/>'I ran and I checked'"]
-    notes --> health["Daily health report<br/>failed or silent jobs"]
-    jobs --> audit["Weekly audit<br/>finds, never fixes"]
-    audit --> queue["Fix queue<br/>proposes"]
-    queue --> pr["Pull request"]
-    pr --> review{"I review"}
-    review -->|merge = approval| apply["Live agent applies<br/>the fix and tests it"]
-    review -->|no| closed["Rejected,<br/>with a reason"]
-    apply --> jobs
+    jobs("Small jobs run<br/>all week")
+    audit("<b>Monday</b><br/>One job looks<br/>for problems")
+    queue("<b>Tuesday</b><br/>Another job<br/>suggests fixes")
+    me("<b>Me</b><br/>I say yes<br/>or no")
+    fix("My assistant<br/>makes the fixes<br/>I said yes to")
+
+    jobs --> audit --> queue --> me --> fix --> jobs
+
+    classDef work fill:#FFE3B3,stroke:#E09F3E,stroke-width:2px,color:#4A3000
+    classDef helper fill:#CDEAE5,stroke:#3A9188,stroke-width:2px,color:#0F3B36
+    classDef human fill:#FFC9BC,stroke:#D9583B,stroke-width:3px,color:#5A1A0A
+    class jobs,fix work
+    class audit,queue helper
+    class me human
+    linkStyle default stroke:#B08968,stroke-width:2px
 ```
 
 Example: One early audit finding was a bug in the audit itself. It read a monthly job as a daily one and
@@ -34,17 +40,26 @@ called it overdue. A false alarm like that is how a real one gets ignored later.
 
 ```mermaid
 flowchart LR
-    claude["Second AI<br/>(Claude)"] -->|pull requests| merge{"I review<br/>and merge"}
-    merge --> agent
-    subgraph pi["Raspberry Pi"]
-        agent["OpenClaw gateway<br/>and live agent"] --> jobs["Scheduled<br/>jobs"]
-        agent <--> memory["File memory<br/>daily notes in,<br/>directives out"]
-        jobs --> dash["Private<br/>dashboards"]
-        jobs --> checks["Health check<br/>and audit"]
-        watch["Hourly check that<br/>the gateway is up<br/>(runs outside it)"] -.-> agent
-    end
-    checks -->|reports| me(["Me"])
-    dash -->|private network| me
+    claude("<b>Claude</b><br/>suggests<br/>new code")
+    me("<b>Me</b><br/>I chat, read<br/>and decide")
+    agent("<b>My assistant</b><br/>OpenClaw on a<br/>Raspberry Pi")
+    memory("<b>Its memory</b><br/>plain text files")
+    jobs("<b>Small jobs</b><br/>more than 50, like<br/>checking when library<br/>books are due")
+    dash("<b>Private pages</b><br/>show me<br/>the results")
+
+    claude --> me --> agent
+    agent --> memory
+    agent --> jobs --> dash
+
+    classDef work fill:#FFE3B3,stroke:#E09F3E,stroke-width:2px,color:#4A3000
+    classDef helper fill:#CDEAE5,stroke:#3A9188,stroke-width:2px,color:#0F3B36
+    classDef human fill:#FFC9BC,stroke:#D9583B,stroke-width:3px,color:#5A1A0A
+    classDef second fill:#E3D7F5,stroke:#8563B8,stroke-width:2px,color:#33204F
+    class agent,jobs work
+    class memory,dash helper
+    class me human
+    class claude second
+    linkStyle default stroke:#B08968,stroke-width:2px
 ```
 
 [How it works](how-it-works.md) follows one job through the system and says what runs where.
