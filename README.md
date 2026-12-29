@@ -1,8 +1,8 @@
 # Assistant showcase
 
-**An AI assistant that helps me run my home lab, and the rules that keep it honest and transparent.**
+**The purpose of this small repo is to showcase the way my AI assistant helps me run my home lab, and the rules that keep it honest and transparent.**
 
-A personal AI assistant on a Raspberry Pi: An OpenClaw gateway, about 50 scheduled jobs, a few private
+A personal AI assistant on a Raspberry Pi: An OpenClaw gateway, more than 50 scheduled jobs, a few private
 dashboards, and a memory made of plain files.
 It is not a demo and not a product. It handles my personal admin, and it has run for months.
 Stack: OpenClaw, Python, systemd, Markdown, Git and GitHub, plus a second AI (Claude) that builds through
@@ -52,19 +52,19 @@ flowchart LR
   daily health report says so.
 - **Audit, fix queue, pull request.** Three separate steps, so nothing approves its own work. A finding
   with no test attached cannot enter the queue.
-- **Memory in layers.** Daily notes are raw. Only what lasts becomes a directive the agent must follow.
+- **Memory in layers.** Daily notes are raw. Only what survives a chat becomes a directive the agent must follow.
 - **Private dashboards.** Small Python pages, reachable only over a private network. If a source cannot be
   read, the page says so instead of looking fine.
-- **Two AIs, written limits.** One runs the live system. The other proposes changes on branches and cannot
-  restart anything. I review and merge.
+- **Two AIs, written limits.** One runs the live system (OpenClaw). The other proposes changes on branches and cannot
+  restart anything (Claude). I review and merge.
 
 ## Five things it taught me
 
-1. **[Every job must prove it ran](lessons/01-every-job-must-prove-it-ran.md).** When a job is quiet, is all well or
+1. **[Every job must prove it ran](lessons/01-every-job-must-prove-it-ran.md).** When a job is quiet, does this mean all is well or
    has it died?
 2. **[Switched on, but never running](lessons/02-switched-on-but-never-running.md).** A job was rejected on every run and still showed as enabled.
 3. **[The checker can't fix what it checks](lessons/03-the-checker-cannot-fix-what-it-checks.md).** One job finds
-   problems, another proposes fixes, and I approve them.
+   problems, another proposes fixes and I approve them.
 4. **[Status notes go stale in a day](lessons/04-status-notes-go-stale-in-a-day.md).** A number written by hand today is wrong tomorrow.
 5. **[Two AIs, one human who merges](lessons/05-two-ais-one-human-who-merges.md).** Read the diff, not the description.
 
