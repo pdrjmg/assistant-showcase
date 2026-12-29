@@ -16,21 +16,14 @@ pull requests.
 
 ```mermaid
 flowchart LR
-    jobs("Small jobs run<br/>all week")
-    audit("<b>Monday</b><br/>One job looks<br/>for problems")
-    queue("<b>Tuesday</b><br/>Another job<br/>suggests fixes")
-    me("<b>Me</b><br/>I say yes<br/>or no")
-    fix("My assistant<br/>makes the fixes<br/>I said yes to")
-
-    jobs --> audit --> queue --> me --> fix --> jobs
-
-    classDef work fill:#FFE3B3,stroke:#E09F3E,stroke-width:2px,color:#4A3000
-    classDef helper fill:#CDEAE5,stroke:#3A9188,stroke-width:2px,color:#0F3B36
-    classDef human fill:#FFC9BC,stroke:#D9583B,stroke-width:3px,color:#5A1A0A
-    class jobs,fix work
-    class audit,queue helper
-    class me human
-    linkStyle default stroke:#B08968,stroke-width:2px
+    jobs["More than 50<br/>small jobs run my<br/>everyday admin"] --> notes["The quiet ones<br/>leave a note:<br/>'I ran, I checked'"]
+    notes --> health["Every day I hear<br/>if one failed<br/>or went silent"]
+    jobs --> audit["Monday: one job<br/>looks for things<br/>that are wrong"]
+    audit --> queue["Tuesday: a second<br/>job suggests how<br/>to fix them"]
+    queue --> review{"I say<br/>yes or no"}
+    review -->|yes| apply["My assistant<br/>fixes it<br/>and tests it"]
+    review -->|no| closed["We leave it and<br/>write down why"]
+    apply --> jobs
 ```
 
 Example: One early audit finding was a bug in the audit itself. It read a monthly job as a daily one and
@@ -40,26 +33,14 @@ called it overdue. A false alarm like that is how a real one gets ignored later.
 
 ```mermaid
 flowchart LR
-    claude("<b>Claude</b><br/>suggests<br/>new code")
-    me("<b>Me</b><br/>I chat, read<br/>and decide")
-    agent("<b>My assistant</b><br/>OpenClaw on a<br/>Raspberry Pi")
-    memory("<b>Its memory</b><br/>plain text files")
-    jobs("<b>Small jobs</b><br/>more than 50,<br/>like watching my<br/>library books")
-    dash("<b>Private pages</b><br/>show me<br/>the results")
-
-    claude --> me --> agent
-    agent --> memory
-    agent --> jobs --> dash
-
-    classDef work fill:#FFE3B3,stroke:#E09F3E,stroke-width:2px,color:#4A3000
-    classDef helper fill:#CDEAE5,stroke:#3A9188,stroke-width:2px,color:#0F3B36
-    classDef human fill:#FFC9BC,stroke:#D9583B,stroke-width:3px,color:#5A1A0A
-    classDef second fill:#E3D7F5,stroke:#8563B8,stroke-width:2px,color:#33204F
-    class agent,jobs work
-    class memory,dash helper
-    class me human
-    class claude second
-    linkStyle default stroke:#B08968,stroke-width:2px
+    claude["Claude<br/>writes new code"] -->|asks first| me(["Me"])
+    me <-->|we chat| agent
+    subgraph pi["My old Raspberry Pi"]
+        agent["My assistant<br/>(OpenClaw)"] --> jobs["Small jobs<br/>like watching<br/>my library books"]
+        agent <--> memory["Its notebook:<br/>what happened,<br/>what to keep"]
+        jobs --> dash["Private pages<br/>where I see how<br/>things are going"]
+        watch["Once an hour:<br/>'still there?'"] -.-> agent
+    end
 ```
 
 [How it works](how-it-works.md) follows one job through the system and says what runs where.
