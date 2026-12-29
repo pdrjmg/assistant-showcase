@@ -1,13 +1,19 @@
 # CLAUDE.md
 
-How Claude works in this repo. P owns it, reviews every change and merges. Read `BRIEF.md` first: it
-sets the scope, the privacy rule and the order of work. If this file and the brief disagree, the brief
-wins.
+How Claude works in this repo. P owns it, reviews every change and merges.
+
+## Scope
+
+This repo shows the method behind a personal AI assistant and the rules that keep it honest. A stranger
+should understand within 30 seconds what it is, what it runs on and what P designed.
+
+It holds no source code from private repos, no screenshots of real dashboards, no benchmarks, no comparisons
+with other people's setups and no CV material.
 
 ## Workflow
 
 - Work on a branch and open a pull request. Never push to `main`, never merge.
-- One change per PR: one page or one lesson. Follow the brief's order of work.
+- One change per PR: one page or one lesson.
 - Start each piece with a short plan. Show a new page's structure before filling it in.
 - The PR body says what changed, what was checked and what P should decide.
 - If a fact is missing, ask. Do not fill the gap with something plausible.
@@ -16,9 +22,13 @@ wins.
 
 This repo is public, and so is its history. Deleting a line later does not remove it.
 
-- The brief lists what never appears. It applies to files, branch names, commit messages and PR text.
+- Never include: family, money, balances, loans, holdings, addresses, locations, chat or topic IDs,
+  hostnames, network addresses, emails, private repository names or links, screenshots with real values,
+  tokens or keys. This applies to files, branch names, commit messages and PR text.
+- Links to Claude projects and sessions contain IDs. Leave them out too.
 - Summarise private notes in new words. Never paste from them, and never name or link where they live.
-- Describe roles, not names: "a messaging channel", "a private dashboard", "the live agent".
+- Describe roles, not names: "a messaging channel", "a private dashboard", "the live agent",
+  "personal admin".
 - Commit with a no-reply address, never a personal one.
 - If something private is pushed, stop and tell P. A follow-up commit does not fix it.
 
@@ -37,7 +47,7 @@ the search supports the read and does not replace it. Private terms to search fo
 
 - Plain, concrete, evidence first. Engineering notes, not marketing. No hype, no emoji headers.
 - First person is P's voice. Use it for P's decisions, and only for ones P has confirmed.
-- Every claim has a concrete example on the same screen, and the private notes can back it.
+- Every claim has a concrete example on the same screen, and nothing claims more than the private notes can back.
 - Numbers only when generic: "about 50 jobs", "a weekly audit".
 - Lessons are 300–400 words in four beats: symptom, what we assumed, what it was, the rule that changed.
 - Diagrams are mermaid, and each one is rendered before the PR opens.
