@@ -20,9 +20,8 @@ flowchart LR
     notes --> health["Daily health report<br/>failed or silent jobs"]
     jobs --> audit["Weekly audit<br/>finds, never fixes"]
     audit --> queue["Fix queue<br/>proposes"]
-    queue --> pr["Pull request"]
-    pr --> review{"I review"}
-    review -->|merge = approval| apply["Live agent applies<br/>the fix and tests it"]
+    queue --> review{"I say<br/>yes or no"}
+    review -->|yes| apply["Live agent applies<br/>the fix and tests it"]
     review -->|no| closed["Rejected,<br/>with a reason"]
     apply --> jobs
 ```
