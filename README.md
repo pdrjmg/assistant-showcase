@@ -44,7 +44,7 @@ flowchart LR
     me("<b>Me</b><br/>I chat, read<br/>and decide")
     agent("<b>My assistant</b><br/>OpenClaw on a<br/>Raspberry Pi")
     memory("<b>Its memory</b><br/>plain text files")
-    jobs("<b>Small jobs</b><br/>more than 50, like<br/>checking when library<br/>books are due")
+    jobs("<b>Small jobs</b><br/>more than 50,<br/>like watching my<br/>library books")
     dash("<b>Private pages</b><br/>show me<br/>the results")
 
     claude --> me --> agent
