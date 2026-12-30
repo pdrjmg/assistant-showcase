@@ -1,6 +1,6 @@
 # How it works
 
-## One real job, start to finish with a real example
+## One job, start to finish, with a real example
 
 Here is one of my real jobs, to show how the parts work together. I wanted to know how fast the places in
 some popular swimming courses are taken, to decide whether an alert would be worth building. So a job counts the
@@ -13,7 +13,7 @@ This is what happens each time:
 2. **The script reads the page,** saves the number of free places and compares it with half an hour ago.
 3. **It leaves a note** in a small file: I ran at this time and I could read the page. If it could not, the
    note says that instead.
-4. **It stays quiet.** I don't want to get spammed over 30 messages a day so I get one summary at 20:00 every day and an earlier message only if the website blocks the script.
+4. **It stays quiet.** I don't want to get spammed with over 30 messages a day, so I get one summary at 20:00 every day and an earlier message only if the website blocks the script.
 
 But what if the script dies? Then it is quiet too. That is why the note exists, and two things look at it:
 
@@ -57,7 +57,7 @@ they should be.
 
 ## Why a Pi
 
-It was not a deliberate decision. I already had one and thought this could be a fun side-project.
+It was not a deliberate decision. I already had one and thought this could be a fun side project.
 
 ## What it cannot do
 
