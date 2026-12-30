@@ -1,16 +1,15 @@
 # Assistant showcase
 
-**The purpose of this small repo is to showcase the way my AI assistant helps me run my home lab, and the rules that keep it honest and transparent.**
+**The purpose of this repo is to showcase the way my AI assistant helps me run my personal home lab, and the rules that keep it honest and transparent.**
 
 Why?
-I have always been a technology enthusiast. I started playing around with OpenClaw using an old Raspberry Pi I had at home, and then this happened. 
+
+I have always been a technology enthusiast. I started playing around with OpenClaw when it first came out taking advantage of an old Raspberry Pi I had at home, the rest is history (in the making). 
 
 What?
-A personal AI assistant on a Raspberry Pi: An OpenClaw gateway, more than 50 scheduled jobs, a few private
-dashboards, and a memory made of plain files.
-It is not a demo and not a product. It handles my personal admin, and it has run for months.
-Stack: OpenClaw, Python, systemd, Markdown, Git and GitHub, plus a second AI (Claude) that builds through
-pull requests.
+
+A personal AI assistant on a Raspberry Pi: Local files, an OpenClaw gateway, more than 50 scheduled jobs, a few private
+dashboards, and a memory made of plain files. It is not a demo and not a product. It's my personal admins and it has run for months. Stack: OpenClaw, Python, systemd, Markdown, Git and GitHub, plus a second AI (Claude) that builds through pull requests.
 
 ## The weekly loop
 
