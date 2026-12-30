@@ -25,8 +25,7 @@ flowchart LR
     apply --> jobs
 ```
 
-Example: One early audit finding was a bug in the audit itself. It read a monthly job as a daily one and
-called it overdue. A false alarm like that is how a real one gets ignored later.
+Example: One of the first problems the audit reported wasn't real. It thought a monthly job was supposed to run every day, so it marked it as overdue. We fixed the audit, not the job.
 
 ## The system
 
