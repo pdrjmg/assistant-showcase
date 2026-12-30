@@ -4,12 +4,12 @@
 
 Why?
 
-I have always been a technology enthusiast. I started playing around with OpenClaw when it first came out taking advantage of an old Raspberry Pi I had at home, the rest is history (in the making). 
+I have always been a technology enthusiast. I started playing around with OpenClaw when it first came out, taking advantage of an old Raspberry Pi I had at home. The rest is history (in the making).
 
 What?
 
-A personal AI assistant on a Raspberry Pi: Local files, an OpenClaw gateway, more than 50 scheduled jobs, a few private
-dashboards, and a memory made of plain files. It is not a demo and not a product. It's my personal admins and it has run for months. Stack: OpenClaw, Python, systemd, Markdown, Git and GitHub, plus a second AI (Claude) that builds through pull requests.
+A personal AI assistant on a Raspberry Pi: local files, an OpenClaw gateway, more than 50 scheduled jobs, a few private
+dashboards, and a memory made of plain files. It is not a demo and not a product. It's my personal admin, and it has run for months. Stack: OpenClaw, Python, systemd, Markdown, Git and GitHub, plus a second AI (Claude) that builds through pull requests.
 
 ## The weekly loop
 
